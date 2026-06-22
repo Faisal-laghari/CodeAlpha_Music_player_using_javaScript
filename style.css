@@ -1,0 +1,394 @@
+:root{
+    --bg:#050816;
+    --card:rgba(255,255,255,.08);
+    --border:rgba(255,255,255,.12);
+
+    --text:#ffffff;
+    --muted:#9bb0cc;
+
+    --cyan:#00e5ff;
+    --purple:#9d4dff;
+    --gold:#ffd54f;
+
+    --radius:24px;
+}
+
+body.light-mode{
+    --bg:#edf3ff;
+    --card:rgba(255,255,255,.75);
+    --border:rgba(255,255,255,.9);
+    --text:#08101d;
+    --muted:#58677f;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
+    font-family:'Exo 2',sans-serif;
+    overflow-x:hidden;
+    transition:.4s;
+}
+
+.space-bg{
+    position:fixed;
+    inset:0;
+    z-index:-1;
+}
+
+.stars{
+    position:absolute;
+    inset:0;
+    background-image:
+    radial-gradient(#ffffff 1px, transparent 1px);
+    background-size:50px 50px;
+    opacity:.25;
+    animation:starsMove 120s linear infinite;
+}
+
+@keyframes starsMove{
+    from{
+        transform:translateY(0);
+    }
+    to{
+        transform:translateY(-1000px);
+    }
+}
+
+.container{
+    width:min(1300px,95%);
+    margin:auto;
+    padding:30px 0;
+}
+
+.glass{
+    background:var(--card);
+    border:1px solid var(--border);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+}
+
+.header{
+    border-radius:var(--radius);
+    padding:20px 25px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-bottom:25px;
+}
+
+.header h1{
+    font-family:'Orbitron',sans-serif;
+}
+
+.header button{
+    width:50px;
+    height:50px;
+    border:none;
+    border-radius:50%;
+    cursor:pointer;
+
+    background:
+    linear-gradient(
+        135deg,
+        var(--purple),
+        var(--cyan)
+    );
+
+    color:white;
+    font-size:1.1rem;
+}
+
+.player{
+    border-radius:var(--radius);
+    padding:30px;
+
+    display:grid;
+    grid-template-columns:350px 1fr;
+    gap:40px;
+
+    margin-bottom:25px;
+}
+
+.left{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:30px;
+}
+
+.vinyl{
+    width:280px;
+    height:280px;
+    border-radius:50%;
+
+    background:
+    repeating-radial-gradient(
+        circle,
+        #080808 0px,
+        #080808 4px,
+        #151515 5px,
+        #151515 8px
+    );
+
+    position:relative;
+
+    box-shadow:
+    0 0 30px rgba(0,229,255,.3),
+    0 0 50px rgba(157,77,255,.3);
+
+    animation:spin 6s linear infinite;
+    animation-play-state:paused;
+}
+
+.vinyl.playing{
+    animation-play-state:running;
+}
+
+@keyframes spin{
+    from{
+        transform:rotate(0deg);
+    }
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+.center-dot{
+    width:90px;
+    height:90px;
+    border-radius:50%;
+
+    background:
+    linear-gradient(
+        135deg,
+        var(--purple),
+        var(--cyan),
+        var(--gold)
+    );
+
+    position:absolute;
+    top:50%;
+    left:50%;
+
+    transform:translate(-50%,-50%);
+}
+
+.equalizer{
+    display:flex;
+    gap:10px;
+    align-items:flex-end;
+    height:70px;
+}
+
+.equalizer span{
+    width:8px;
+    border-radius:999px;
+
+    background:
+    linear-gradient(
+        to top,
+        var(--cyan),
+        var(--purple),
+        var(--gold)
+    );
+
+    animation:bounce 1s infinite;
+    animation-play-state:paused;
+}
+
+.equalizer.playing span{
+    animation-play-state:running;
+}
+
+.equalizer span:nth-child(1){height:20px;}
+.equalizer span:nth-child(2){height:55px;}
+.equalizer span:nth-child(3){height:35px;}
+.equalizer span:nth-child(4){height:65px;}
+.equalizer span:nth-child(5){height:25px;}
+
+@keyframes bounce{
+    0%,100%{
+        transform:scaleY(.5);
+    }
+    50%{
+        transform:scaleY(1.4);
+    }
+}
+
+.right h2{
+    font-family:'Orbitron',sans-serif;
+    font-size:2rem;
+    margin-bottom:10px;
+}
+
+.right p{
+    color:var(--muted);
+    margin-bottom:25px;
+}
+
+.time-row{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:10px;
+}
+
+.progress-container{
+    width:100%;
+    height:14px;
+    border-radius:999px;
+    overflow:hidden;
+    cursor:pointer;
+
+    background:rgba(255,255,255,.08);
+}
+
+.progress{
+    width:0%;
+    height:100%;
+
+    background:
+    linear-gradient(
+        90deg,
+        var(--cyan),
+        var(--purple),
+        var(--gold)
+    );
+
+    border-radius:999px;
+}
+
+.controls{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+
+    margin-top:25px;
+}
+
+.controls button{
+    width:65px;
+    height:65px;
+
+    border:none;
+    cursor:pointer;
+
+    border-radius:50%;
+
+    color:white;
+    font-size:1.4rem;
+
+    background:
+    linear-gradient(
+        135deg,
+        var(--purple),
+        var(--cyan)
+    );
+}
+
+#playBtn{
+    width:85px;
+    height:85px;
+    font-size:2rem;
+}
+
+.volume-box{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-top:25px;
+}
+
+.volume-box input{
+    width:100%;
+    accent-color:#00e5ff;
+}
+
+.playlist{
+    border-radius:var(--radius);
+    padding:25px;
+}
+
+.playlist-top{
+    display:flex;
+    justify-content:space-between;
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.playlist-top input{
+    width:250px;
+    padding:12px;
+
+    border:none;
+    outline:none;
+
+    border-radius:12px;
+
+    background:rgba(255,255,255,.08);
+    color:var(--text);
+}
+
+.playlist-item{
+    padding:15px;
+    border-radius:16px;
+
+    margin-bottom:10px;
+
+    cursor:pointer;
+    transition:.3s;
+
+    background:rgba(255,255,255,.05);
+}
+
+.playlist-item:hover{
+    transform:translateX(5px);
+}
+
+.playlist-item.active{
+    box-shadow:0 0 20px rgba(0,229,255,.5);
+    border:1px solid rgba(0,229,255,.4);
+}
+
+.footer{
+    width:min(1300px,95%);
+    margin:0 auto 30px;
+
+    padding:18px;
+    border-radius:20px;
+
+    text-align:center;
+}
+
+@media(max-width:900px){
+
+.player{
+grid-template-columns:1fr;
+}
+
+.vinyl{
+width:230px;
+height:230px;
+}
+
+.right h2{
+font-size:1.5rem;
+}
+
+.playlist-top{
+flex-direction:column;
+}
+
+.playlist-top input{
+width:100%;
+}
+}
